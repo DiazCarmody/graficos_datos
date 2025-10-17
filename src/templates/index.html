@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard de Alertas</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body style="font-family: Arial; margin: 40px;">
+  <h1>📊 Estado de las Alertas</h1>
+  <div id="alertas_estado" style="width: 700px; height: 500px;"></div>
+
+  <script>
+    fetch("/alertas_estado")
+      .then(res => res.json())
+      .then(data => {
+        const fig = JSON.parse(data.graphJSON);
+        Plotly.newPlot('alertas_estado', fig.data, fig.layout);
+      });
+  </script>
+</body>
+</html>

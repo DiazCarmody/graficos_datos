@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title>Prosecret Tic_Area Sistemas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos/nav.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos/modal.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos/tabla.css') }}">
+    <!-- Boxiocns CDN Link -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+   </head>
+<body>
+  <div class="sidebar close">		
+    <div class="logo-details">
+      <div class="home-content">
+        <i class='bx bx-menu' ></i> 
+      </div>
+      <span class="logo_name" >Prosecret Tic<br>Area Sistemas</span>
+    </div>
+    <div class="logo-details">
+      <i><img src="{{ url_for('static', filename='img/IDENTIDAD_UNNOBA.png') }}" width="50px"></i>
+      <span class="logo_name"><img src="{{ url_for('static', filename='img/unnoba-radio-logo.png') }}" width="150px"></span>
+
+
+    </div>
+    <ul class="nav-links">
+      <li>
+        <div class="iocn-link">
+          <a href="#">
+            <i class='bx bx-collection' ></i>
+            <span class="link_name">Area ABM</span>
+          </a>
+          <i class='bx bxs-chevron-down arrow' ></i>
+        </div>
+        <ul class="sub-menu">
+          <li><a class="link_name" href="#">Area ABM</a></li>
+            <li id="open"><a>Actualizaciones</a></li>
+            <div class="modal-container" id="modal_container">
+              <div class="modal">
+                <div class="modific">
+                  <h1>Actualizaciones</h1>
+                  <!--items para editar-->
+                  <i class="fas fa-lock"></i>
+                  <input type="text" placeholder="Nombre">
+                  <i class="fas fa-lock"></i>
+                  <input type="text" placeholder="tipo">
+                  <!--fin items-->
+                  <div>
+                    <button id="close">
+                      Cerrar
+                    </button>
+                    <button>
+                      Guardar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <li id="open2"><a>Areas</a></li>
+          <div class="modal-container" id="modal_container2">
+            <div class="modal">
+              <div class="modific">
+                <h1>Areas</h1>
+              <!--items para editar-->
+              <i class="fas fa-lock"></i>
+                <input type="text" placeholder="Nombre">
+                <i class="fas fa-lock"></i>
+                <input type="text" placeholder="tipo">
+                <!--fin items-->
+                <div>
+                  <button id="close2">
+                    Cerrar
+                  </button>
+                  <button>
+                    Guardar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <li id="open3"><a>Autenticación</a></li>
+          <div class="modal-container" id="modal_container3">
+            <div class="modal">
+              <div class="modific">
+                <h1>Autenticación</h1>
+                <!--items para editar-->
+                <i class="fas fa-lock"></i>
+                <input type="text" placeholder="Nombre">
+                <i class="fas fa-lock"></i>
+                <input type="text" placeholder="tipo">
+                <!--fin items-->
+                <div>
+                  <button id="close3">
+                    Cerra
+                  </button>
+                  <button>
+                    Guardar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <li id="open4"><a>Relaciones</a></li>
+          <div class="modal-container" id="modal_container4">
+            <div class="modal">
+              <div class="modific">
+                <h1>Relaciones</h1>
+                <!--items para editar-->
+                <i class="fas fa-lock"></i>
+                <input type="text" placeholder="Nombre">
+                <i class="fas fa-lock"></i>
+                <input type="text" placeholder="tipo">
+                <!--fin items-->
+                <div>
+                  <button id="close4">
+                    Cerrar
+                  </button>
+                  <button>
+                    Guardar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <li id="open5"><a>Sistemas</a></li>
+          <div class="modal-container" id="modal_container5">
+            <div class="modal">
+              <div class="modific">
+                <h1>Sistemas</h1>
+                  <!--items para editar-->
+                  <i class="fas fa-lock"></i>
+                  <input type="text" placeholder="Nombre">
+                  <i class="fas fa-lock"></i>
+                  <input type="text" placeholder="tipo">
+                  <!--fin items-->
+                  <div>
+                    <button id="close5">
+                      Cerra
+                    </button>
+                    <button>
+                      Guardar
+                    </button>
+                  </div>
+              </div>
+            </div>
+          </div>
+          <li id="open6"><a>Sistemas web services</a></li>
+          <div class="modal-container" id="modal_container6">
+            <div class="modal">
+              <div class="modific">
+                <h1>Sistemas web services</h1>
+                <!--items para editar-->
+                <i class="fas fa-lock"></i>
+                <input type="text" placeholder="Nombre">
+                <i class="fas fa-lock"></i>
+                <input type="text" placeholder="tipo">
+                <!--fin items-->
+                <div>
+                  <button id="close6">
+                    Cerra
+                  </button>
+                  <button>
+                    Guardar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <li id="open7"><a>Web sistemas</a></li>
+          <div class="modal-container" id="modal_container7">
+            <div class="modal">
+              <div class="modific">
+                <h1>Web sistemas</h1>
+                <!--items para editar-->
+                <i class="fas fa-lock"></i>
+                <input type="text" placeholder="Nombre">
+                <i class="fas fa-lock"></i>
+                <input type="text" placeholder="tipo">
+                <!--fin items-->
+                <div>
+                  <button id="close7">
+                    Cerra
+                  </button>
+                  <button>
+                    Guardar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <script src="{{ url_for('static', filename='js/modal.js') }}"></script>
+        </ul>
+      </li>
+      <li>
+        <div class="iocn-link">
+          <a href="#">
+            <i class='bx bx-book-alt' ></i>
+            <span class="link_name">Area Inf</span>
+          </a>
+          <i class='bx bxs-chevron-down arrow' ></i>
+        </div>
+        <ul class="sub-menu">
+          <li><a class="link_name" href="#">Area Inf</a></li>
+          <li><a href="/cantidad_sistemas_xai">cantidad_sistemas_xai</a></li>
+          <li><a href="/cantidad_sistemas_xarea">cantidad_sistemas_xarea</a></li>
+          <li><a href="/sistemas_añoi_xarea">sistemas_añoi_xarea</a></li>
+        </ul>
+      </li>
+      <li>
+
+	</ul>
+  </div>
+  <section class="home-section">
+    <div class="header-tools">
+      <div class="tools">
+        <ul>
+          <li>
+            <button>
+              <i class="material-icons">add_circle</i>
+            </button>
+          </li>
+          <li>
+            <button>
+              <i class="material-icons">share</i>
+            </button>
+          </li>
+        </ul>
+      </div>
+      <div class="search">
+        <input type="text" class="search-input">
+      </div>
+    </div>
+    <div id="main-container">
+      <table>
+        <thead>
+          <tr>
+            <th>hola</th>
+            <th>buenas </th>
+            <th>chao</th>
+            <th>opciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>q</td>
+            <td>w</td>
+            <td>e</td>
+            <td>
+              <li>
+                <button>
+                  <i class="material-icons">edit</i>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i class="material-icons">deleter</i>
+                </button>
+              </li>
+            </td>
+          </tr>
+          <tr>
+            <td>r</td>
+            <td>t</td>
+            <td>y</td>
+            <td>
+              <li>
+                <button>
+                  <i class="material-icons">edit</i>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i class="material-icons">deleter</i>
+                </button>
+              </li>
+            </td>
+          </tr>
+          <tr>
+            <td>u</td>
+            <td>i</td>
+            <td>o</td>
+            <td>
+              <li>
+                <button>
+                  <i class="material-icons">edit</i>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i class="material-icons">deleter</i>
+                </button>
+              </li>
+            </td>
+          </tr>
+          <tr>
+            <td>u</td>
+            <td>i</td>
+            <td>o</td>
+            <td>
+              <li>
+                <button>
+                  <i class="material-icons">edit</i>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i class="material-icons">deleter</i>
+                </button>
+              </li>
+            </td>
+          </tr>
+          <tr>
+            <td>u</td>
+            <td>i</td>
+            <td>o</td>
+            <td>
+              <li>
+                <button>
+                  <i class="material-icons">edit</i>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i class="material-icons">deleter</i>
+                </button>
+              </li>
+            </td>
+          </tr>
+        </tbody>
+        
+      </table>
+    </div>
+  <script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+</body>
+</html>

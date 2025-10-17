@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title>Sistema PTIC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos/nav.css') }}"> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos/modal.css') }}">
+    <!-- Boxiocns CDN Link -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+    <!-- incluyo la plotly-->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <!-- incluyo jquery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+      /* Establece un tamaño inicial fijo para el contenedor del gráfico */
+      #graph {
+        width: 100%;
+        height: 600px; /* Tamaño inicial fijo, ajusta según sea necesario */
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar close">		
+      <div class="logo-details">
+        <div class="home-content">
+          <i class='bx bx-menu'></i> 
+        </div>
+        <span class="logo_name">Prosecret Tic<br>Area Sistemas</span>
+      </div>
+      <div class="logo-details">
+        <i><img src="{{ url_for('static', filename='img/IDENTIDAD_UNNOBA.png') }}" width="50px"></i>
+        <span class="logo_name"><img src="{{ url_for('static', filename='img/unnoba-radio-logo.png') }}" width="150px"></span>
+      </div>    
+      <ul class="nav-links">
+        <li>
+          <div class="iocn-link">
+            <a href="#">
+              <i class='bx bx-collection'></i>
+              <span class="link_name">Area ABM</span>
+            </a>
+            <i class='bx bxs-chevron-down arrow'></i>
+          </div>
+          <ul class="sub-menu">
+            <li><a class="link_name" href="#">Area ABM</a></li>
+            <li><a href="#" onclick="showTable('actualizaciones', event)">Actualizaciones</a></li>
+            <li><a href="#" onclick="showTable('areas', event)">Areas</a></li>
+            <li><a href="#" onclick="showTable('autenticacion', event)">Autenticación</a></li>
+            <li><a href="#" onclick="showTable('relaciones', event)">Relaciones</a></li>
+            <li><a href="#" onclick="showTable('sistemas', event)">Sistemas</a></li>
+            <li><a href="#" onclick="showTable('sistemas_webservices', event)">Sistemas web services</a></li>
+            <li><a href="#" onclick="showTable('webservices', event)">Web Services</a></li>
+            <script src="{{ url_for('static', filename='js/modal.js') }}"></script>
+          </ul>
+        </li>
+        <li>
+          <div class="iocn-link">
+            <a href="#">
+              <i class='bx bx-book-alt'></i>
+              <span class="link_name">Area Inf</span>
+            </a>
+            <i class='bx bxs-chevron-down arrow'></i>
+          </div>
+          <ul class="sub-menu">
+            <li><a class="link_name" href="#">Area Inf</a></li>
+            <li><a href="javascript:void(0)" id="link_sistemas_xai" onclick="showGraph(event)">Cantidad de sistemas acumulados</a></li>
+            <li><a href="javascript:void(0)" id="link_sistemas_xarea" onclick="showGraph(event)">Cantidad sistemas por área</a></li>
+            <li><a href="javascript:void(0)" id="link_sistemas_añoi" onclick="showGraph(event)">Sistemas por año de implementación</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <section class="home-section">
+      <div class="home-content">
+        <div id="table-container">
+          <table id="actualizaciones" class="hidden">
+            <thead>
+              <tr>
+                <th>hola</th>
+                <th>buenas</th>
+                <th>chao</th>
+                <th>opciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>q</td>
+                <td>w</td>
+                <td>e</td>
+                <td>
+                  <li>
+                    <button>
+                      <i class="material-icons">edit</i>
+                    </button>
+                  </li>
+                  <li>
+                    <button>
+                      <i class="material-icons">deleter</i>
+                    </button>
+                  </li>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <table id="areas" class="hidden">
+            <thead>
+              <tr>
+                <th>hola</th>
+                <th>buenas</th>
+                <th>chao</th>
+                <th>opciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>q</td>
+                <td>w</td>
+                <td>e</td>
+                <td>
+                  <li>
+                    <button>
+                      <i class="material-icons">edit</i>
+                    </button>
+                  </li>
+                  <li>
+                    <button>
+                      <i class="material-icons">deleter</i>
+                    </button>
+                  </li>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="graph" class="hidden"></div> 
+      </div>
+    </section>
+    <script src="{{url_for('static', filename='js/tablas.js')}}"></script>
+    <script src="{{url_for('static', filename='js/graph.js')}}"></script>
+    <script src="{{url_for('static', filename='js/nav.js') }}"></script>
+  </body>
+</html>

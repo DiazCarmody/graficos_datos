@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema PTIC</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos/nav.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos/tabla.css') }}">
+  <script defer src="{{ url_for('static', filename='js/tabla.js') }}"></script>
+  <!-- Boxiocns CDN Link -->
+  <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+  <!-- incluyo la plotly-->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <!-- incluyo jquery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Establece un tamaño inicial fijo para el contenedor del gráfico */
+    #graph {
+      width: 100%;
+      height: 600px;
+      /* Tamaño inicial fijo, ajusta según sea necesario */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sidebar close">
+    <div class="logo-details">
+      <i><img src="{{ url_for('static', filename='img/IDENTIDAD_UNNOBA.png') }}" width="50%"></i>
+      <span class="logo_name"><img src="{{ url_for('static', filename='img/unnoba-radio-logo.png') }}"
+          width="150%"></span>
+    </div>
+    <ul class="nav-links">
+      <li>
+        <div class="iocn-link">
+          <a href="#">
+            <i class='bx bx-collection'></i>
+            <span class="link_name">Area ABM</span>
+          </a>
+          <i class='bx bxs-chevron-down arrow'></i>
+        </div>
+        <ul class="sub-menu">
+          <li><a class="link_name" href="#">Area ABM</a></li>
+          <li><a href="#" onclick="toggleTable('tableActualizaciones')">Actualizaciones</a></li>
+          <li><a href="#" onclick="toggleTable('tableAreas')">Áreas</a></li>
+          <li><a href="#" onclick="toggleTable('tableAutenticacion')">Autenticación</a></li>
+          <li><a href="#" onclick="toggleTable('tableRelaciones')">Relaciones</a></li>
+          <li><a href="#" onclick="toggleTable('tableSistemas')">Sistemas</a></li>
+          <li><a href="#" onclick="toggleTable('tableSistemasWebServices')">Sistemas web services</a></li>
+          <li><a href="#" onclick="toggleTable('tableWebSistemas')">Web sistemas</a></li>
+        </ul>
+      </li>
+      <li>
+        <div class="iocn-link">
+          <a href="#">
+            <i class='bx bx-book-alt'></i>
+            <span class="link_name">Area Inf</span>
+          </a>
+          <i class='bx bxs-chevron-down arrow'></i>
+        </div>
+        <ul class="sub-menu">
+          <li><a class="link_name" href="#">Area Inf</a></li>
+          <li><a href="javascript:void(0)" id="link_sistemas_xai">Cantidad sistemas XAI</a></li>
+          <li><a href="javascript:void(0)" id="link_sistemas_xarea">Cantidad sistemas por área</a></li>
+          <li><a href="javascript:void(0)" id="link_sistemas_añoi">Sistemas por año de implementación</a></li>
+        </ul>
+      </li>
+      <li>
+
+    </ul>
+  </div>
+  <section class="home-section">
+    <div class="container">
+      <div class="table-section" id="tableActualizaciones">
+        <h2>Tabla Actualizaciones</h2>
+        <button onclick="openModal('modalActualizaciones')">Agregar</button>
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Sistema</th>
+              <th>Versión anterior</th>
+              <th>Versión nueva</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for actualizacion in actualizaciones%}
+            <tr>
+              <td>{{actualizacion.fecha}}</td>
+              <td>{{actualizacion.id_sistema}}</td>
+              <td>{{actualizacion.version_anterior}}</td>
+              <td>{{actualizacion.version_nueva}}</td>
+              <td>
+                <button onclick="openEditModal(this)">Editar</button>
+                <button onclick="confirmDeleteRow(this)">Eliminar</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-section" id="tableAreas">
+        <h2>Tabla Áreas</h2>
+        <button onclick="openModal('modalAreas')">Agregar</button>
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre del Área</th>
+              <th>Responsable</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for area in areas %}
+            <tr>
+              <td>{{area.nombre}}</td>
+              <td>{{area.responsable}}</td>
+              <td>
+                <button onclick="openEditModal(this)">Editar</button>
+                <button onclick="confirmDeleteRow(this)">Eliminar</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-section" id="tableAutenticacion">
+        <h2>Tabla Autenticación</h2>
+        <button onclick="openModal('modalAutenticacion')">Agregar</button>
+        <table>
+          <thead>
+
+            <tr>
+              <th>Tipo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for act in actualizacion %}
+            <tr>
+              <td>{{act.tipo}}</td>
+              <td>
+                <button onclick="openEditModal(this)">Editar</button>
+                <button onclick="confirmDeleteRow(this)">Eliminar</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-section" id="tableRelaciones">
+        <h2>Tabla Relaciones</h2>
+        <button onclick="openModal('modalRelaciones')">Agregar</button>
+        <table>
+          <thead>
+            <tr>
+              <th>Sistema</th>
+              <th>Descripción</th>
+              <th>Tipo</th>
+              <th>id_sistema_relacion</th>
+              <th>Datos</th>
+              <th>Webservice</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for relacion in relaciones %}
+            <tr>
+              <td>{{relacion.id_sistema}}</td>
+              <td>{{relacion.descripcion}}</td>
+              <td>{{relacion.tipo}}</td>
+              <td>{{relacion.id_sist_relacion}}</td>
+              <td>{{relacion.datos}}</td>
+              <td>{{relacion.webservice}}</td>
+              <td>
+                <button onclick="openEditModal(this)">Editar</button>
+                <button onclick="confirmDeleteRow(this)">Eliminar</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-section" id="tableSistemas">
+        <h2>Tabla Sistemas</h2>
+        <button onclick="openModal('modalSistemas')">Agregar</button>
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Propietario</th>
+              <th>proveedor</th>
+              <th>desarrollo</th>
+              <th>Version-sist</th>
+              <th>Motor BD</th>
+              <th>Versión</th>
+              <th>Link</th>
+              <th>Restricciones</th>
+              <th>Tipo acceso</th>
+              <th>Autenticación</th>
+              <th>implementación</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for sistema in sistemas %}
+            <tr>
+              <td>{{sistema.nombre}}</td>
+              <td>{{sistema.id_propietario}}</td>
+              <td>{{sistema.proveedor}}</td>
+              <td>{{sistema.desarrollo}}</td>
+              <td>{{sistema.version_sist}}</td>
+              <td>{{sistema.motor_bd}}</td>
+              <td>{{sistema.version}}</td>
+              <td>{{sistema.link}}</td>
+              <td>{{sistema.restricciones}}</td>
+              <td>{{sistema.tipo_acceso}}</td>
+              <td>{{sistema.id_autenticación}}</td>
+              <td>{{sistema.implementación}}</td>
+              <td>
+                <button onclick="openEditModal(this)">Editar</button>
+                <button onclick="confirmDeleteRow(this)">Eliminar</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-section" id="tableSistemasWebServices">
+        <h2>Tabla Sistemas Web Services</h2>
+        <button onclick="openModal('modalSistemasWebServices')">Agregar</button>
+        <table>
+          <thead>
+            <tr>
+              <th>Sistema</th>
+              <th>WebService</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for sistemasweb in sistemas_webservices %}
+            <tr>
+              <td>{{sistemaweb.id_sistema}}</td>
+              <td>{{sistemaweb.id_webservice}}</td>
+              <td>
+                <button onclick="openEditModal(this)">Editar</button>
+                <button onclick="confirmDeleteRow(this)">Eliminar</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-section" id="tableWebSistemas">
+        <h2>Tabla Web Services</h2>
+        <button onclick="openModal('modalWebSistemas')">Agregar</button>
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Función</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for web in webservices %}
+            <tr>
+              <td>{{web.nombre}}</td>
+              <td>{{web.funcion}}</td>
+              <td>
+                <button onclick="openEditModal(this)">Editar</button>
+                <button onclick="confirmDeleteRow(this)">Eliminar</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div id="graph"></div>
+    </div>
+    <!-- Modal de Edición de Actualización -->
+    <div class="modal" id="modalEditActualizacion">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('modalEditActualizacion')">&times;</span>
+        <h2>Editar Actualización</h2>
+        <form id="editForm" action="/datos" method="POST">
+          <label for="nombreEdit">Nombre:</label>
+          <input type="text" id="nombreEdit" name="nombre" required>
+          <label for="fechaEdit">Fecha:</label>
+          <input type="date" id="fechaEdit" name="fecha" required>
+          <label for="descripcionEdit">Descripción:</label>
+          <input type="text" id="descripcionEdit" name="descripcion" required>
+          <button type="submit">Guardar Cambios</button>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- Modal Actualizaciones -->
+    <div class="modal" id="modalActualizaciones">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('modalActualizaciones')">&times;</span>
+        <h2>Agregar Actualización</h2>
+        <form id="formActualizaciones" action="/datos" method="POST">
+          <input type="hidden" name="formulario_tipo" value="actualizaciones">
+          <label for="nombre">Nombre:</label>
+          <input type="text" id="nombre" name="nombre" required>
+          <label for="fecha">Fecha:</label>
+          <input type="date" id="fecha" name="fecha" required>
+          <label for="descripcion">Descripción:</label>
+          <input type="text" id="descripcion" name="descripcion" required>
+          <button type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Áreas -->
+    <div class="modal" id="modalAreas">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('modalAreas')">&times;</span>
+        <h2>Agregar Área</h2>
+        <form id="formAreas" action="/datos" method="POST">
+          <input type="hidden" name="formulario_tipo" value="areas">
+          <label for="nombreArea">Nombre del Área:</label>
+          <input type="text" id="nombreArea" name="area_nombre" required>
+          <label for="responsable">Responsable:</label>
+          <input type="text" id="responsable" name="area_responsable" required>
+          <button type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Autenticación -->
+    <div class="modal" id="modalAutenticacion">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('modalAutenticacion')">&times;</span>
+        <h2>Agregar Autenticación</h2>
+        <form id="formAutenticacion" action="/datos" method="POST">
+          <input type="hidden" name="formulario_tipo" value="autenticacion">
+          <label for="usuario">Usuario:</label>
+          <input type="text" id="usuario" name="usuario" required>
+          <label for="ultimoAcceso">Último Acceso:</label>
+          <input type="date" id="ultimoAcceso" name="ultimoAcceso" required>
+          <label for="estado">Estado:</label>
+          <input type="text" id="estado" name="estado" required>
+          <button type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Relaciones -->
+    <div class="modal" id="modalRelaciones">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('modalRelaciones')">&times;</span>
+        <h2>Agregar Relación</h2>
+        <form id="formRelaciones" action="/datos" method="POST">
+          <input type="hidden" name="formulario_tipo" value="">
+          <label for="relacion">Relación:</label>
+          <input type="text" id="relacion" name="relacion" required>
+          <label for="tipo">Tipo:</label>
+          <input type="text" id="tipo" name="tipo" required>
+          <label for="descripcionRelacion">Descripción:</label>
+          <input type="text" id="descripcionRelacion" name="descripcionRelacion" required>
+          <button type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Sistemas -->
+    <div class="modal" id="modalSistemas">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('modalSistemas')">&times;</span>
+        <h2>Agregar Sistema</h2>
+        <form id="formSistemas" action="/datos" method="POST">
+          <input type="hidden" name="formulario_tipo" value="sistemas">
+          <label for="nombreSistema">Nombre del Sistema:</label>
+          <input type="text" id="nombreSistema" name="nombreSistema" required>
+          <label for="version">Versión:</label>
+          <input type="text" id="version" name="version" required>
+          <label for="estadoSistema">Estado:</label>
+          <input type="text" id="estadoSistema" name="estadoSistema" required>
+          <button type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Web Sistemas -->
+    <div class="modal" id="modalWebSistemas">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('modalWebSistemas')">&times;</span>
+        <h2>Agregar WebService</h2>
+        <form id="formWebSistemas" action="/datos" method="POST">
+          <input type="hidden" name="formulario_tipo" value="webservices">
+          <label for="nombreWebSistema">Nombre del WebService:</label>
+          <input type="text" id="nombreWebSistema" name="nombreWebSistema" required>
+          <label for="urlWebSistema">URL:</label>
+          <input type="text" id="urlWebSistema" name="urlWebSistema" required>
+          <label for="estadoWebSistema">Estado:</label>
+          <input type="text" id="estadoWebSistema" name="estadoWebSistema" required>
+          <button type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Sistemas Web Services -->
+    <div class="modal" id="modalSistemasWebServices">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('modalSistemasWebServices')">&times;</span>
+        <h2>Agregar Servicio Web</h2>
+        <form id="formSistemasWebServices" action="/datos" method="POST">
+          <input type="hidden" name="formulario_tipo" value="sistemas_webservices">
+          <label for="nombreServicio">Nombre del Servicio:</label>
+          <input type="text" id="nombreServicio" name="nombreServicio" required>
+          <label for="urlServicio">URL:</label>
+          <input type="text" id="urlServicio" name="urlServicio" required>
+          <label for="estadoServicio">Estado:</label>
+          <input type="text" id="estadoServicio" name="estadoServicio" required>
+          <button type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="home-section">
+    <div class="home-content">
+    </div>
+  </section>
+  <!-- acá termina el código de los gráficos - Fausto-->
+  <script src="{{ url_for('static', filename='js/graph.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Visualización de Sistemas por Área</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <h1>Visualización de Sistemas por Área</h1>
+    <div id="bar-plot"></div>
+    <div id="table-plot"></div>
+
+    <script type="text/javascript">
+        var figBar = JSON.parse('{{ fig_bar_json | safe }}');
+        var figTable = JSON.parse('{{ fig_table_json | safe }}');
+        
+        Plotly.newPlot('bar-plot', figBar);
+        Plotly.newPlot('table-plot', figTable);
+    </script>
+</body>
+</html>
